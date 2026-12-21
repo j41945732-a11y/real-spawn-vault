@@ -1293,16 +1293,17 @@
   /* ---- double-tap zoom guard (iPhone Safari ignores user-scalable=no) ----
      Only a second tap in nearly the same spot within 350ms counts as a double-tap zoom;
      taps on a different button are left alone so quick consecutive actions still work. */
-  var lastTouchEnd = 0, lastTouchX = 0, lastTouchY = 0;
+  var lastTouchEnd = 0, lastTouchX = 0, lastTouchY = 0, lastScrollX = 0, lastScrollY = 0;
   doc.addEventListener('touchend', function(ev){
     var now = Date.now();
     var tp = (ev.changedTouches && ev.changedTouches[0]) || null;
     var x = tp ? tp.clientX : 0, y = tp ? tp.clientY : 0;
     var sameSpot = Math.abs(x - lastTouchX) <= 30 && Math.abs(y - lastTouchY) <= 30;
-    if(now - lastTouchEnd <= 350 && sameSpot){
+    var sameView = Math.abs(window.scrollX - lastScrollX) <= 2 && Math.abs(window.scrollY - lastScrollY) <= 2;
+    if(now - lastTouchEnd <= 350 && sameSpot && sameView){
       if(ev.cancelable) ev.preventDefault();
     }
-    lastTouchEnd = now; lastTouchX = x; lastTouchY = y;
+    lastTouchEnd = now; lastTouchX = x; lastTouchY = y; lastScrollX = window.scrollX; lastScrollY = window.scrollY;
   }, {passive: false});
   doc.addEventListener('dblclick', function(ev){
     if(ev.cancelable) ev.preventDefault();
