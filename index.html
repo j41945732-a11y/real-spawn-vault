@@ -1,0 +1,1330 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F6F7F9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101114" media="(prefers-color-scheme: dark)">
+<meta name="description" content="현실스폰 DAY 1 ~ DAY 14 고화질 원본 영상 14편을 한곳에 모은 통합 창고">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="현실스폰 창고">
+<meta name="format-detection" content="telephone=no">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<title>🎬 현실스폰 통합 창고</title>
+<style>
+  :root{
+    color-scheme: light;
+    --ground:#F6F7F9;
+    --card:#FFFFFF;
+    --fill:#F3F4F6;
+    --fill-press:#E7E9EC;
+    --text:#111214;
+    --quiet:#6B7078;
+    --faint:#9AA0A8;
+    --key:#000000;
+    --on-key:#FFFFFF;
+    --green:#166534;
+    --green-bg:#DCFCE7;
+    --toast-bg:#111214;
+    --toast-text:#F6F7F9;
+    --r-card:20px;
+    --r-part:12px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      color-scheme: dark;
+      --ground:#101114;
+      --card:#1B1D22;
+      --fill:rgb(255 255 255 / .07);
+      --fill-press:rgb(255 255 255 / .13);
+      --text:#F4F5F7;
+      --quiet:#B6BAC4;
+      --faint:#7E8490;
+      --key:#F4F5F7;
+      --on-key:#111214;
+      --green:#4ADE80;
+      --green-bg:rgb(74 222 128 / .14);
+      --toast-bg:#F4F5F7;
+      --toast-text:#111214;
+    }
+  }
+
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  [hidden]{display:none !important}
+  html,body{margin:0;padding:0}
+  html{
+    -webkit-text-size-adjust:100%;
+    background:var(--ground);
+    touch-action:manipulation;
+  }
+  body{
+    background:var(--ground);
+    color:var(--text);
+    font-family:Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif;
+    font-size:14.5px;
+    line-height:1.5;
+    letter-spacing:-.01em;
+    font-variant-numeric:tabular-nums;
+    word-break:keep-all;
+    overflow-wrap:break-word;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+    padding-bottom:calc(44px + env(safe-area-inset-bottom));
+    touch-action:manipulation;
+  }
+  html,body,button,a,video,summary{touch-action:manipulation}
+  button{font:inherit;color:inherit;letter-spacing:inherit;border:0;background:none;padding:0;cursor:pointer;-webkit-appearance:none;appearance:none}
+  a{color:inherit;text-decoration:none}
+  p,h1,h2,h3{margin:0}
+  img,svg,video{display:block}
+  :focus-visible{outline:2px solid var(--text);outline-offset:2px}
+
+  .shell{width:100%;max-width:600px;margin:0 auto;padding-left:16px;padding-right:16px}
+
+  /* ---------- top ---------- */
+  .top{padding-top:calc(14px + env(safe-area-inset-top))}
+  .top-head{padding:0 2px}
+  h1{font-size:22px;line-height:1.2;font-weight:800;letter-spacing:-.03em}
+  .sub{margin-top:2px;font-size:12.5px;line-height:1.4;color:var(--quiet)}
+
+  .channel{
+    margin-top:12px;
+    background:var(--card);
+    border-radius:var(--r-card);
+    padding:4px 6px 4px 10px;
+    overflow:hidden;
+  }
+  .channel-row{display:flex;align-items:center;gap:6px;min-height:48px}
+  .channel-toggle{
+    flex:1;min-width:0;
+    display:flex;align-items:center;gap:6px;
+    min-height:44px;padding:0 4px;border-radius:12px;
+    text-align:left;
+    transition:transform .12s ease-out, background-color .12s ease-out;
+  }
+  .channel-toggle:active{transform:scale(.98);background:var(--fill)}
+  .channel-name{font-size:15px;font-weight:800;letter-spacing:-.02em;white-space:nowrap}
+  .channel-handle{font-size:13px;color:var(--quiet);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .channel-toggle .glyph{margin-left:auto;width:18px;height:18px;flex:none;color:var(--quiet)}
+  .pill-btn{
+    flex:none;min-height:44px;padding:0 14px;border-radius:999px;
+    background:var(--fill);font-size:13px;font-weight:700;letter-spacing:-.01em;white-space:nowrap;
+    transition:transform .12s ease-out, background-color .12s ease-out;
+  }
+  .pill-btn:active{transform:scale(.97);background:var(--fill-press)}
+  .channel-body{padding:0 8px 12px 4px}
+  .bio{white-space:pre-line;font-size:13.5px;line-height:1.55;color:var(--quiet)}
+
+  /* ---------- filter tabs (sticky top) ---------- */
+  .filters{
+    position:sticky;top:0;z-index:30;
+    display:flex;gap:6px;
+    margin:12px -4px 0;padding:8px 4px 6px;
+    background:var(--ground);
+  }
+  .filter{
+    flex:1 1 0;min-width:0;min-height:38px;padding:0 6px;border-radius:999px;
+    background:var(--fill);color:var(--quiet);
+    font-size:13px;font-weight:700;letter-spacing:-.01em;line-height:1.2;white-space:nowrap;
+    transition:transform .12s ease-out, background-color .12s ease-out, color .12s ease-out;
+  }
+  .filter:active{transform:scale(.97);background:var(--fill-press)}
+  .filter[aria-selected="true"]{background:var(--key);color:var(--on-key)}
+  .filter[aria-selected="true"]:active{background:var(--key);opacity:.9}
+
+  /* ---------- hero dashboard ---------- */
+  .hero{
+    margin-top:8px;
+    border-radius:var(--r-card);
+    padding:18px 18px 16px;
+    color:#FFFFFF;
+    background:#14181F radial-gradient(130% 120% at 100% 0%, #33456A 0%, #1A2231 48%, #0E1218 100%);
+    overflow:hidden;
+  }
+  .hero-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 8px}
+  .hero-label{display:flex;align-items:center;gap:8px;min-width:0;font-size:12.5px;font-weight:600;color:rgb(255 255 255 / .72)}
+  .hero-badge{
+    flex:none;padding:3px 9px;border-radius:999px;
+    background:rgb(255 255 255 / .16);color:#FFFFFF;
+    font-size:11.5px;font-weight:700;white-space:nowrap;
+  }
+  .hero-date{font-size:12.5px;color:rgb(255 255 255 / .72);white-space:nowrap}
+  .hero-title{
+    margin-top:6px;
+    font-size:30px;line-height:1.12;font-weight:800;letter-spacing:-.02em;
+    text-wrap:balance;overflow-wrap:anywhere;
+  }
+  .hero-sub{margin-top:4px;font-size:13.5px;line-height:1.45;color:rgb(255 255 255 / .72);overflow-wrap:anywhere}
+  .hero-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:16px}
+  .stat-v{font-size:19px;font-weight:800;line-height:1.2;letter-spacing:-.01em;white-space:nowrap}
+  .stat-l{margin-top:2px;font-size:12px;line-height:1.3;color:rgb(255 255 255 / .72)}
+
+  /* ---------- video cards ---------- */
+  .list{display:flex;flex-direction:column;gap:12px;margin-top:12px}
+  .card{background:var(--card);border-radius:var(--r-card);padding:0 16px;min-width:0;overflow:hidden}
+
+  .empty{
+    margin-top:12px;padding:30px 16px;
+    background:var(--card);border-radius:var(--r-card);
+    text-align:center;font-size:13.5px;line-height:1.55;color:var(--quiet);
+  }
+
+  /* card header : always tappable — expands / collapses the card body */
+  .card-head{
+    display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;
+    width:calc(100% + 16px);margin:0 -8px;padding:11px 8px;min-height:52px;
+    text-align:left;border-radius:12px;
+    transition:background-color .12s ease-out;
+  }
+  .card-head:active{background:var(--fill)}
+  .head-line{display:flex;align-items:center;gap:6px;min-width:0;flex:1 1 auto;overflow:hidden}
+  .day{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12.5px;font-weight:800;letter-spacing:.02em;line-height:1.5;color:var(--quiet)}
+  .head-char{display:none}
+  .head-title{
+    display:none;order:3;flex:1 1 100%;width:100%;min-width:0;
+    font-size:15px;line-height:1.4;font-weight:700;letter-spacing:-.015em;color:var(--text);
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .head-toggle{
+    order:2;margin-left:auto;flex:none;display:inline-flex;align-items:center;gap:2px;
+    font-size:12.5px;font-weight:700;letter-spacing:-.01em;line-height:1.4;color:var(--quiet);white-space:nowrap;
+  }
+  .head-toggle .chev{width:18px;height:18px;flex:none;color:var(--quiet);transform:rotate(180deg)}
+  .page-anim .head-toggle .chev{transition:transform .22s ease-out}
+  .lbl-open{display:none}
+
+  .badge{
+    flex:none;padding:3px 9px;border-radius:999px;
+    font-size:11.5px;font-weight:700;line-height:1.35;white-space:nowrap;
+  }
+  .badge-ready{background:var(--green-bg);color:var(--green)}
+  .badge-done{background:var(--green-bg);color:var(--green)}
+
+  /* collapsible body : grid 1fr <-> 0fr for a smooth fold */
+  .card-body{display:grid;grid-template-rows:1fr;opacity:1}
+  .card-body-inner{min-height:0;overflow:hidden}
+  .card-body-inner::after{content:"";display:block;height:16px}
+  .page-anim .card-body{transition:grid-template-rows .28s ease, opacity .24s ease}
+
+  /* collapsed : one compact summary row */
+  .card.collapsed .card-body{grid-template-rows:0fr;opacity:0;pointer-events:none}
+  .card.collapsed .head-char{display:inline}
+  .card.collapsed .head-title{display:block}
+  .card.collapsed .head-toggle .chev{transform:rotate(0deg)}
+  .card.collapsed .lbl-close{display:none}
+  .card.collapsed .lbl-open{display:inline}
+
+  .character{margin-top:2px;font-size:14px;font-weight:700;line-height:1.4}
+  .title{
+    margin-top:2px;
+    font-size:18px;line-height:1.35;font-weight:800;letter-spacing:-.02em;
+    text-wrap:balance;overflow-wrap:anywhere;
+  }
+  .player{margin-top:12px;border-radius:var(--r-part);overflow:hidden;background:#000}
+  .player video{width:100%;height:clamp(260px, 46vh, 368px);object-fit:contain;background:#000}
+  .filemeta{margin-top:8px;font-size:12px;line-height:1.4;color:var(--faint)}
+  .tags{margin-top:8px;font-size:13px;line-height:1.5;color:var(--quiet);overflow-wrap:anywhere}
+  .memo{margin-top:12px;background:var(--fill);border-radius:var(--r-part);padding:11px 13px}
+  .memo-label{display:block;font-size:11.5px;font-weight:700;line-height:1.4;color:var(--quiet)}
+  .memo p{margin-top:3px;font-size:13.5px;line-height:1.5;color:var(--text);overflow-wrap:anywhere}
+
+  .actions{margin-top:14px;display:flex;flex-direction:column;gap:8px}
+  .row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:6px;
+    min-height:46px;padding:0 12px;border-radius:var(--r-part);
+    background:var(--fill);color:var(--text);
+    font-size:14px;font-weight:700;letter-spacing:-.01em;text-align:center;
+    transition:transform .12s ease-out, background-color .12s ease-out;
+  }
+  .btn:active{transform:scale(.97);background:var(--fill-press)}
+  .btn-key{background:var(--key);color:var(--on-key)}
+  .btn-key:active{background:var(--key);opacity:.9}
+  .btn .glyph{width:18px;height:18px;flex:none}
+  .toggle{
+    display:inline-flex;align-items:center;justify-content:center;gap:6px;
+    min-height:46px;padding:0 14px;border-radius:999px;
+    background:var(--fill);color:var(--text);
+    font-size:14px;font-weight:700;letter-spacing:-.01em;
+    transition:transform .12s ease-out, background-color .12s ease-out;
+  }
+  .toggle:active{transform:scale(.97)}
+  .toggle[aria-pressed="true"]{background:var(--key);color:var(--on-key)}
+  .toggle .glyph{width:19px;height:19px;flex:none}
+
+  /* ---------- toast ---------- */
+  .toast{
+    position:fixed;left:50%;bottom:calc(28px + env(safe-area-inset-bottom));z-index:60;
+    max-width:calc(100vw - 40px);
+    padding:11px 16px;border-radius:999px;
+    background:var(--toast-bg);color:var(--toast-text);
+    box-shadow:0 8px 28px rgb(0 0 0 / .14);
+    font-size:13.5px;font-weight:600;text-align:center;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+    opacity:0;pointer-events:none;
+    transform:translate(-50%, 8px);
+    transition:opacity .16s ease-out, transform .16s ease-out;
+  }
+  .toast.show{opacity:1;transform:translate(-50%, 0)}
+
+  /* ---------- wide screens ---------- */
+  @media (min-width: 900px){
+    .shell{max-width:940px}
+    .list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+    .card[data-expanded-wide="1"]{grid-column:1 / -1}
+    .card.is-open{grid-column:1 / -1}
+    .card.is-open .player{max-width:320px;margin-left:auto;margin-right:auto}
+    .card.is-open .player video{height:420px}
+    .card.is-open .actions{max-width:480px;margin-left:auto;margin-right:auto}
+  }
+</style>
+</head>
+<body>
+
+<svg id="glyph-sprite" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">
+  <symbol id="glyph-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 19h14"/></symbol>
+  <symbol id="glyph-circle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/></symbol>
+  <symbol id="glyph-check-circle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12.3 2.6 2.6 5.4-5.6"/></symbol>
+  <symbol id="glyph-chevron-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="glyph-chevron-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m6 15 6-6 6 6"/></symbol>
+</svg>
+
+<header class="top">
+  <div class="shell">
+    <div class="top-head">
+      <h1>🎬 현실스폰 통합 창고</h1>
+      <p class="sub">DAY 1 ~ 14 · 고화질 원본 14편 · 현실스폰</p>
+    </div>
+
+    <section class="channel" aria-label="채널 기본 정보">
+      <div class="channel-row">
+        <button class="channel-toggle" type="button" id="channelToggle" aria-expanded="false" aria-controls="channelBody">
+          <span class="channel-name">현실스폰</span>
+          <span class="channel-handle">@real_spawn_kr</span>
+          <svg class="glyph" aria-hidden="true" width="18" height="18"><use href="#glyph-chevron-down"></use></svg>
+        </button>
+        <button class="pill-btn" type="button" data-copy="profile">프로필 문구 복사</button>
+      </div>
+      <div class="channel-body" id="channelBody" hidden>
+        <p class="bio" id="bioText">현실 세계에 캐릭터들 잘못 스폰됨 👀
+다음엔 누구 소환할지 댓글로 추천 ㄱㄱ</p>
+      </div>
+    </section>
+  </div>
+</header>
+
+<main class="shell">
+  <div class="filters" role="tablist" aria-label="영상 필터">
+    <button class="filter" type="button" role="tab" data-filter="all" aria-selected="true">전체 (14)</button>
+    <button class="filter" type="button" role="tab" data-filter="todo" aria-selected="false">올릴 차례</button>
+    <button class="filter" type="button" role="tab" data-filter="done" aria-selected="false">완료</button>
+  </div>
+
+  <section class="hero" aria-label="오늘 올릴 차례">
+    <div class="hero-top">
+      <p class="hero-label">오늘 올릴 차례 <span class="hero-badge" id="heroBadge">영상 준비됨</span></p>
+      <span class="hero-date" id="heroDate"></span>
+    </div>
+    <h2 class="hero-title" id="heroTitle">DAY 1 · 뽀로로</h2>
+    <p class="hero-sub" id="heroSub">아니 놀이공원 줄 서 있는데 얘가 새치기함;;</p>
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-v" id="statDone">0 / 14</div>
+        <div class="stat-l">업로드 완료</div>
+      </div>
+      <div class="stat">
+        <div class="stat-v" id="statWait">14편</div>
+        <div class="stat-l">업로드 대기</div>
+      </div>
+      <div class="stat">
+        <div class="stat-v" id="statStreak">0일</div>
+        <div class="stat-l">연속 업로드</div>
+      </div>
+    </div>
+  </section>
+
+  <p class="empty" id="emptyState" hidden></p>
+
+  <section class="list" aria-label="영상 목록" id="cardList">
+
+    <!-- DAY 1 : 고화질 원본 (DAY 1 · 뽀로로) -->
+    <article class="card collapsed" data-day="1" data-char="뽀로로" data-done="0" aria-labelledby="title-day1">
+      <button class="card-head" type="button" aria-expanded="false" aria-controls="body-day1">
+        <span class="head-line">
+          <span class="day">DAY 1<span class="head-char"> · 🐧 뽀로로</span></span>
+          <span class="badge badge-ready">영상 준비됨</span>
+          <span class="badge badge-done" hidden>업로드 완료</span>
+        </span>
+        <span class="head-title">아니 놀이공원 줄 서 있는데 얘가 새치기함;;</span>
+        <span class="head-toggle">
+          <span class="lbl lbl-close">접기</span>
+          <span class="lbl lbl-open">펼치기</span>
+          <svg class="glyph chev" aria-hidden="true" width="18" height="18"><use href="#glyph-chevron-down"></use></svg>
+        </span>
+      </button>
+      <div class="card-body" id="body-day1" inert>
+        <div class="card-body-inner">
+          <p class="character">🐧 뽀로로</p>
+          <h3 class="title" id="title-day1">아니 놀이공원 줄 서 있는데 얘가 새치기함;;</h3>
+          <div class="player">
+            <video id="day1Video" controls playsinline preload="none" data-src="videos/day01.mp4" data-poster="posters/day01.jpg" aria-label="DAY 1 뽀로로 놀이공원 줄 새치기 영상"></video>
+          </div>
+          <p class="filemeta">고화질 원본 MP4 · 720×1280 · 15초 · 5.9MB</p>
+          <p class="tags">#뽀로로 #놀이공원 #병맛 #ai영상 #fyp</p>
+          <div class="memo">
+            <span class="memo-label">상황 메모</span>
+            <p>1인칭 폰카 시점, 놀이공원 입구 줄 앞에서 새치기하는 뽀로로에게 화를 내는 카메라맨</p>
+          </div>
+          <div class="actions">
+            <a class="btn btn-key" id="day1Save" href="videos/day01.mp4" download="현실스폰_DAY1_뽀로로.mp4">
+              <svg class="glyph" aria-hidden="true" width="18" height="18"><use href="#glyph-download"></use></svg>영상 저장
+            </a>
+            <div class="row2">
+              <button class="btn" type="button" data-copy="title">제목 복사</button>
+              <button class="btn" type="button" data-copy="tags">해시태그 복사</button>
+            </div>
+            <button class="toggle" type="button" aria-pressed="false">
+              <svg class="glyph" aria-hidden="true" width="19" height="19"><use href="#glyph-circle"></use></svg>업로드 완료
+            </button>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- DAY 2 : 고화질 원본 (DAY 2 · 짱구) -->
+    <article class="card collapsed" data-day="2" data-char="짱구" data-done="0" aria-labelledby="title-day2">
+      <button class="card-head" type="button" aria-expanded="false" aria-controls="body-day2">
+        <span class="head-line">
+          <span class="day">DAY 2<span class="head-char"> · 🖍️ 짱구</span></span>
+          <span class="badge badge-ready">영상 준비됨</span>
+          <span class="badge badge-done" hidden>업로드 완료</span>
+        </span>
+        <span class="head-title">편의점 앞에서 초코비 다 털고 춤추는 짱구 실존;;</span>
+        <span class="head-toggle">
+          <span class="lbl lbl-close">접기</span>
+          <span class="lbl lbl-open">펼치기</span>
+          <svg class="glyph chev" aria-hidden="true" width="18" height="18"><use href="#glyph-chevron-down"></use></svg>
+        </span>
+      </button>
+      <div class="card-body" id="body-day2" inert>
+        <div class="card-body-inner">
+          <p class="character">🖍️ 짱구</p>
+          <h3 class="title" id="title-day2">편의점 앞에서 초코비 다 털고 춤추는 짱구 실존;;</h3>
+          <div class="player">
+            <video id="day2Video" controls playsinline preload="none" data-src="videos/day02.mp4" data-poster="posters/day02.jpg" aria-label="DAY 2 짱구 편의점 초코비 영상"></video>
+          </div>
+          <p class="filemeta">고화질 원본 MP4 · 720×1280 · 15초 · 5.5MB</p>
+          <p class="tags">#짱구 #편의점 #초코비 #ai영상 #fyp</p>
+          <div class="memo">
+            <span class="memo-label">상황 메모</span>
+            <p>1인칭 폰카 시점, 밤 편의점 앞에서 초코비 신상 없다고 떼쓰며 엉덩이 춤추는 짱구</p>
+          </div>
+          <div class="actions">
+            <a class="btn btn-key" id="day2Save" href="videos/day02.mp4" download="현실스폰_DAY2_짱구.mp4">
+              <svg class="glyph" aria-hidden="true" width="18" height="18"><use href="#glyph-download"></use></svg>영상 저장
+            </a>
+            <div class="row2">
+              <button class="btn" type="button" data-copy="title">제목 복사</button>
+              <button class="btn" type="button" data-copy="tags">해시태그 복사</button>
+            </div>
+            <button class="toggle" type="button" aria-pressed="false">
+              <svg class="glyph" aria-hidden="true" width="19" height="19"><use href="#glyph-circle"></use></svg>업로드 완료
+            </button>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- DAY 3 : 고화질 원본 (DAY 3 · 스폰지밥) -->
+    <article class="card collapsed" data-day="3" data-char="스폰지밥" data-done="0" aria-labelledby="title-day3">
+      <button class="card-head" type="button" aria-expanded="false" aria-controls="body-day3">
+        <span class="head-line">
+          <span class="day">DAY 3<span class="head-char"> · 🧽 스폰지밥</span></span>
+          <span class="badge badge-ready">영상 준비됨</span>
+          <span class="badge badge-done" hidden>업로드 완료</span>
+        </span>
+        <span class="head-title">동네 카페 알바생한테 게살버거 레시피 훈수 두는 스폰지밥ㅋㅋ</span>
+        <span class="head-toggle">
+          <span class="lbl lbl-close">접기</span>
+          <span class="lbl lbl-open">펼치기</span>
+          <svg class="glyph chev" aria-hidden="true" width="18" height="18"><use href="#glyph-chevron-down"></use></svg>
+        </span>
+      </button>
+      <div class="card-body" id="body-day3" inert>
+        <div class="card-body-inner">
+          <p class="character">🧽 스폰지밥</p>
+          <h3 class="title" id="title-day3">동네 카페 알바생한테 게살버거 레시피 훈수 두는 스폰지밥ㅋㅋ</h3>
+          <div class="player">
+            <video id="day3Video" controls playsinline preload="none" data-src="videos/day03.mp4" data-poster="posters/day03.jpg" aria-label="DAY 3 스폰지밥 카페 게살버거 레시피 영상"></video>
+          </div>
+          <p class="filemeta">고화질 원본 MP4 · 720×1280 · 15초 · 5.3MB</p>
+          <p class="tags">#스폰지밥 #카페알바 #병맛 #ai영상 #fyp</p>
+          <div class="memo">
+            <span class="memo-label">상황 메모</span>
+            <p>1인칭 폰카 시점, 동네 카페 카운터 앞에서 커피 말고 게살버거 구워야 한다고 따지는 스폰지밥</p>
+          </div>
+          <div class="actions">
+            <a class="btn btn-key" id="day3Save" href="videos/day03.mp4" download="현실스폰_DAY3_스폰지밥.mp4">
+              <svg class="glyph" aria-hidden="true" width="18" height="18"><use href="#glyph-download"></use></svg>영상 저장
+            </a>
+            <div class="row2">
+              <button class="btn" type="button" data-copy="title">제목 복사</button>
+              <button class="btn" type="button" data-copy="tags">해시태그 복사</button>
+            </div>
+            <button class="toggle" type="button" aria-pressed="false">
+              <svg class="glyph" aria-hidden="true" width="19" height="19"><use href="#glyph-circle"></use></svg>업로드 완료
+            </button>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- DAY 4 : 고화질 원본 (DAY 4 · 피카츄) -->
+    <article class="card collapsed" data-day="4" data-char="피카츄" data-done="0" aria-labelledby="title-day4">
+      <button class="card-head" type="button" aria-expanded="false" aria-controls="body-day4">
+        <span class="head-line">
+          <span class="day">DAY 4<span class="head-char"> · ⚡ 피카츄</span></span>
+          <span class="badge badge-ready">영상 준비됨</span>
+          <span class="badge badge-done" hidden>업로드 완료</span>
+        </span>
+        <span class="head-title">동네 PC방 앞에서 콘센트 찾아다니는 피카츄 실존;;</span>
+        <span class="head-toggle">
+          <span class="lbl lbl-close">접기</span>
+          <span class="lbl lbl-open">펼치기</span>
+          <svg class="glyph chev" aria-hidden="true" width="18" height="18"><use href="#glyph-chevron-down"></use></svg>
+        </span>
+      </button>
+      <div class="card-body" id="body-day4" inert>
+        <div class="card-body-inner">
+          <p class="character">⚡ 피카츄</p>
+          <h3 class="title" id="title-day4">동네 PC방 앞에서 콘센트 찾아다니는 피카츄 실존;;</h3>
+          <div class="player">
+            <video id="day4Video" controls playsinline preload="none" data-src="videos/day04.mp4" data-poster="posters/day04.jpg" aria-label="DAY 4 피카츄 PC방 콘센트 영상"></video>
+          </div>
+          <p class="filemeta">고화질 원본 MP4 · 720×1280 · 15초 · 5.4MB</p>
+          <p class="tags">#피카츄 #포켓몬 #피시방 #ai영상 #fyp</p>
+          <div class="memo">
+            <span class="memo-label">상황 메모</span>
+            <p>1인칭 폰카 시점, 밤 PC방 앞에서 자리 뺏기고 전기 충전할 곳 없다고 투덜대는 피카츄</p>
+          </div>
+          <div class="actions">
+            <a class="btn btn-key" id="day4Save" href="videos/day04.mp4" download="현실스폰_DAY4_피카츄.mp4">
+              <svg class="glyph" aria-hidden="true" width="18" height="18"><use href="#glyph-download"></use></svg>영상 저장
+            </a>
+            <div class="row2">
+              <button class="btn" type="button" data-copy="title">제목 복사</button>
+              <button class="btn" type="button" data-copy="tags">해시태그 복사</button>
+            </div>
+            <button class="toggle" type="button" aria-pressed="false">
+              <svg class="glyph" aria-hidden="true" width="19" height="19"><use href="#glyph-circle"></use></svg>업로드 완료
+            </button>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- DAY 5 : 고화질 원본 (DAY 5 · 도라에몽) -->
+    <article class="card collapsed" data-day="5" data-char="도라에몽" data-done="0" aria-labelledby="title-day5">
+      <button class="card-head" type="button" aria-expanded="false" aria-controls="body-day5">
+        <span class="head-line">
+          <span class="day">DAY 5<span class="head-char"> · 🐱 도라에몽</span></span>
+          <span class="badge badge-ready">영상 준비됨</span>
+          <span class="badge badge-done" hidden>업로드 완료</span>
+        </span>
+        <span class="head-title">길거리 붕어빵 트럭 팥붕 다 쓸어가는 도라에몽;;</span>
+        <span class="head-toggle">
+          <span class="lbl lbl-close">접기</span>
+          <span class="lbl lbl-open">펼치기</span>
+          <svg class="glyph chev" aria-hidden="true" width="18" height="18"><use href="#glyph-chevron-down"></use></svg>
+        </span>
+      </button>
+      <div class="card-body" id="body-day5" inert>
+        <div class="card-body-inner">
+          <p class="character">🐱 도라에몽</p>
+          <h3 class="title" id="title-day5">길거리 붕어빵 트럭 팥붕 다 쓸어가는 도라에몽;;</h3>
+          <div class="player">
+            <video id="day5Video" controls playsinline preload="none" data-src="videos/day05.mp4" data-poster="posters/day05.jpg" aria-label="DAY 5 도라에몽 붕어빵 트럭 팥붕 영상"></video>
+          </div>
+          <p class="filemeta">고화질 원본 MP4 · 720×1280 · 15초 · 5.5MB</p>
+          <p class="tags">#도라에몽 #붕어빵 #팥붕 #ai영상 #fyp</p>
+          <div class="memo">
+            <span class="memo-label">상황 메모</span>
+            <p>1인칭 폰카 시점, 붕어빵 트럭 앞에서 슈붕 대신 팥붕만 내놓으라고 떼쓰는 도라에몽</p>
+          </div>
+          <div class="actions">
+            <a class="btn btn-key" id="day5Save" href="videos/day05.mp4" download="현실스폰_DAY5_도라에몽.mp4">
+              <svg class="glyph" aria-hidden="true" width="18" height="18"><use href="#glyph-download"></use></svg>영상 저장
+            </a>
+            <div class="row2">
+              <button class="btn" type="button" data-copy="title">제목 복사</button>
+              <button class="btn" type="button" data-copy="tags">해시태그 복사</button>
+            </div>
+            <button class="toggle" type="button" aria-pressed="false">
+              <svg class="glyph" aria-hidden="true" width="19" height="19"><use href="#glyph-circle"></use></svg>업로드 완료
+            </button>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- DAY 6 : 고화질 원본 (DAY 6 · 라이언) -->
+    <article class="card collapsed" data-day="6" data-char="라이언" data-done="0" aria-labelledby="title-day6">
+      <button class="card-head" type="button" aria-expanded="false" aria-controls="body-day6">
+        <span class="head-line">
+          <span class="day">DAY 6<span class="head-char"> · 🦁 라이언</span></span>
+          <span class="badge badge-ready">영상 준비됨</span>
+          <span class="badge badge-done" hidden>업로드 완료</span>
+        </span>
+        <span class="head-title">한겨울 버스 정류장에서 반팔은 아니지만 입김 뿜으며 툴툴대는 라이언ㅋㅋ</span>
+        <span class="head-toggle">
+          <span class="lbl lbl-close">접기</span>
+          <span class="lbl lbl-open">펼치기</span>
+          <svg class="glyph chev" aria-hidden="true" width="18" height="18"><use href="#glyph-chevron-down"></use></svg>
+        </span>
+      </button>
+      <div class="card-body" id="body-day6" inert>
+        <div class="card-body-inner">
+          <p class="character">🦁 라이언</p>
+          <h3 class="title" id="title-day6">한겨울 버스 정류장에서 반팔은 아니지만 입김 뿜으며 툴툴대는 라이언ㅋㅋ</h3>
+          <div class="player">
+            <video id="day6Video" controls playsinline preload="none" data-src="videos/day06.mp4" data-poster="posters/day06.jpg" aria-label="DAY 6 라이언 버스 정류장 영상"></video>
+          </div>
+          <p class="filemeta">고화질 원본 MP4 · 720×1280 · 15초 · 5.1MB</p>
+          <p class="tags">#라이언 #카카오프렌즈 #버스정류장 #ai영상 #fyp</p>
+          <div class="memo">
+            <span class="memo-label">상황 메모</span>
+            <p>한국 한겨울 버스 정류장, 뒤에서 롱패딩 입고 떠는 사람들 앞에서 후드티 입은 라이언이 입김 뿜으며 투덜대는 1인칭 시점.</p>
+          </div>
+          <div class="actions">
+            <a class="btn btn-key" id="day6Save" href="videos/day06.mp4" download="현실스폰_DAY6_라이언.mp4">
+              <svg class="glyph" aria-hidden="true" width="18" height="18"><use href="#glyph-download"></use></svg>영상 저장
+            </a>
+            <div class="row2">
+              <button class="btn" type="button" data-copy="title">제목 복사</button>
+              <button class="btn" type="button" data-copy="tags">해시태그 복사</button>
+            </div>
+            <button class="toggle" type="button" aria-pressed="false">
+              <svg class="glyph" aria-hidden="true" width="19" height="19"><use href="#glyph-circle"></use></svg>업로드 완료
+            </button>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- DAY 7 : 고화질 원본 (DAY 7 · 잔망루피) -->
+    <article class="card collapsed" data-day="7" data-char="잔망루피" data-done="0" aria-labelledby="title-day7">
+      <button class="card-head" type="button" aria-expanded="false" aria-controls="body-day7">
+        <span class="head-line">
+          <span class="day">DAY 7<span class="head-char"> · 🦝 잔망루피</span></span>
+          <span class="badge badge-ready">영상 준비됨</span>
+          <span class="badge badge-done" hidden>업로드 완료</span>
+        </span>
+        <span class="head-title">동네 헬스장 거울 앞에서 1분 운동하고 훈수 두는 루피;;</span>
+        <span class="head-toggle">
+          <span class="lbl lbl-close">접기</span>
+          <span class="lbl lbl-open">펼치기</span>
+          <svg class="glyph chev" aria-hidden="true" width="18" height="18"><use href="#glyph-chevron-down"></use></svg>
+        </span>
+      </button>
+      <div class="card-body" id="body-day7" inert>
+        <div class="card-body-inner">
+          <p class="character">🦝 잔망루피</p>
+          <h3 class="title" id="title-day7">동네 헬스장 거울 앞에서 1분 운동하고 훈수 두는 루피;;</h3>
+          <div class="player">
+            <video id="day7Video" controls playsinline preload="none" data-src="videos/day07.mp4" data-poster="posters/day07.jpg" aria-label="DAY 7 잔망루피 헬스장 훈수 영상"></video>
+          </div>
+          <p class="filemeta">고화질 원본 MP4 · 720×1280 · 15초 · 5.7MB</p>
+          <p class="tags">#잔망루피 #루피 #헬스장 #ai영상 #fyp</p>
+          <div class="memo">
+            <span class="memo-label">상황 메모</span>
+            <p>1인칭 폰카 시점, 헬스장 거울 앞에서 단백질 쉐이크 흔들며 &quot;자세가 그게 아닌데~&quot; 훈수 두는 루피</p>
+          </div>
+          <div class="actions">
+            <a class="btn btn-key" id="day7Save" href="videos/day07.mp4" download="현실스폰_DAY7_잔망루피.mp4">
+              <svg class="glyph" aria-hidden="true" width="18" height="18"><use href="#glyph-download"></use></svg>영상 저장
+            </a>
+            <div class="row2">
+              <button class="btn" type="button" data-copy="title">제목 복사</button>
+              <button class="btn" type="button" data-copy="tags">해시태그 복사</button>
+            </div>
+            <button class="toggle" type="button" aria-pressed="false">
+              <svg class="glyph" aria-hidden="true" width="19" height="19"><use href="#glyph-circle"></use></svg>업로드 완료
+            </button>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- DAY 8 : 고화질 원본 (DAY 8 · 뚱이) -->
+    <article class="card collapsed" data-day="8" data-char="뚱이" data-done="0" aria-labelledby="title-day8">
+      <button class="card-head" type="button" aria-expanded="false" aria-controls="body-day8">
+        <span class="head-line">
+          <span class="day">DAY 8<span class="head-char"> · ⭐ 뚱이</span></span>
+          <span class="badge badge-ready">영상 준비됨</span>
+          <span class="badge badge-done" hidden>업로드 완료</span>
+        </span>
+        <span class="head-title">다이소 1,000원 코너 바구니 터지게 담고 생존 필수품이라 우기는 뚱이;;</span>
+        <span class="head-toggle">
+          <span class="lbl lbl-close">접기</span>
+          <span class="lbl lbl-open">펼치기</span>
+          <svg class="glyph chev" aria-hidden="true" width="18" height="18"><use href="#glyph-chevron-down"></use></svg>
+        </span>
+      </button>
+      <div class="card-body" id="body-day8" inert>
+        <div class="card-body-inner">
+          <p class="character">⭐ 뚱이</p>
+          <h3 class="title" id="title-day8">다이소 1,000원 코너 바구니 터지게 담고 생존 필수품이라 우기는 뚱이;;</h3>
+          <div class="player">
+            <video id="day8Video" controls playsinline preload="none" data-src="videos/day08.mp4" data-poster="posters/day08.jpg" aria-label="DAY 8 뚱이 다이소 계산대 영상"></video>
+          </div>
+          <p class="filemeta">고화질 원본 MP4 · 720×1280 · 15초 · 5.2MB</p>
+          <p class="tags">#뚱이 #스폰지밥 #다이소 #ai영상 #fyp</p>
+          <div class="memo">
+            <span class="memo-label">상황 메모</span>
+            <p>1인칭 폰카 시점, 다이소 1,000원 매대 앞에서 바구니를 껴안고 초반엔 입을 다물다가 엄숙하게 생존 필수품이라고 우기는 뚱이</p>
+          </div>
+          <div class="actions">
+            <a class="btn btn-key" id="day8Save" href="videos/day08.mp4" download="현실스폰_DAY8_뚱이.mp4">
+              <svg class="glyph" aria-hidden="true" width="18" height="18"><use href="#glyph-download"></use></svg>영상 저장
+            </a>
+            <div class="row2">
+              <button class="btn" type="button" data-copy="title">제목 복사</button>
+              <button class="btn" type="button" data-copy="tags">해시태그 복사</button>
+            </div>
+            <button class="toggle" type="button" aria-pressed="false">
+              <svg class="glyph" aria-hidden="true" width="19" height="19"><use href="#glyph-circle"></use></svg>업로드 완료
+            </button>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- DAY 9 : 고화질 원본 (DAY 9 · 코난) -->
+    <article class="card collapsed" data-day="9" data-char="코난" data-done="0" aria-labelledby="title-day9">
+      <button class="card-head" type="button" aria-expanded="false" aria-controls="body-day9">
+        <span class="head-line">
+          <span class="day">DAY 9<span class="head-char"> · 🕵️ 코난</span></span>
+          <span class="badge badge-ready">영상 준비됨</span>
+          <span class="badge badge-done" hidden>업로드 완료</span>
+        </span>
+        <span class="head-title">시험 망치고 학원 앞에서 자기 추리 시작하는 명탐정 코난ㅋㅋ</span>
+        <span class="head-toggle">
+          <span class="lbl lbl-close">접기</span>
+          <span class="lbl lbl-open">펼치기</span>
+          <svg class="glyph chev" aria-hidden="true" width="18" height="18"><use href="#glyph-chevron-down"></use></svg>
+        </span>
+      </button>
+      <div class="card-body" id="body-day9" inert>
+        <div class="card-body-inner">
+          <p class="character">🕵️ 코난</p>
+          <h3 class="title" id="title-day9">시험 망치고 학원 앞에서 자기 추리 시작하는 명탐정 코난ㅋㅋ</h3>
+          <div class="player">
+            <video id="day9Video" controls playsinline preload="none" data-src="videos/day09.mp4" data-poster="posters/day09.jpg" aria-label="DAY 9 코난 시험지 추리 영상"></video>
+          </div>
+          <p class="filemeta">고화질 원본 MP4 · 720×1280 · 15초 · 6.0MB</p>
+          <p class="tags">#명탐정코난 #코난 #시험 #ai영상 #fyp</p>
+          <div class="memo">
+            <span class="memo-label">상황 메모</span>
+            <p>1인칭 폰카 시점, 밤 학원가 앞에서 시험지 들고 추리 포즈를 잡으며 외치는 명탐정 코난</p>
+          </div>
+          <div class="actions">
+            <a class="btn btn-key" id="day9Save" href="videos/day09.mp4" download="현실스폰_DAY9_코난.mp4">
+              <svg class="glyph" aria-hidden="true" width="18" height="18"><use href="#glyph-download"></use></svg>영상 저장
+            </a>
+            <div class="row2">
+              <button class="btn" type="button" data-copy="title">제목 복사</button>
+              <button class="btn" type="button" data-copy="tags">해시태그 복사</button>
+            </div>
+            <button class="toggle" type="button" aria-pressed="false">
+              <svg class="glyph" aria-hidden="true" width="19" height="19"><use href="#glyph-circle"></use></svg>업로드 완료
+            </button>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- DAY 10 : 고화질 원본 (DAY 10 · 춘식이) -->
+    <article class="card collapsed" data-day="10" data-char="춘식이" data-done="0" aria-labelledby="title-day10">
+      <button class="card-head" type="button" aria-expanded="false" aria-controls="body-day10">
+        <span class="head-line">
+          <span class="day">DAY 10<span class="head-char"> · 🍠 춘식이</span></span>
+          <span class="badge badge-ready">영상 준비됨</span>
+          <span class="badge badge-done" hidden>업로드 완료</span>
+        </span>
+        <span class="head-title">치킨집 앞에서 후라이드 말고 고구마 치킨 달라고 떼쓰는 춘식이ㅋㅋ</span>
+        <span class="head-toggle">
+          <span class="lbl lbl-close">접기</span>
+          <span class="lbl lbl-open">펼치기</span>
+          <svg class="glyph chev" aria-hidden="true" width="18" height="18"><use href="#glyph-chevron-down"></use></svg>
+        </span>
+      </button>
+      <div class="card-body" id="body-day10" inert>
+        <div class="card-body-inner">
+          <p class="character">🍠 춘식이</p>
+          <h3 class="title" id="title-day10">치킨집 앞에서 후라이드 말고 고구마 치킨 달라고 떼쓰는 춘식이ㅋㅋ</h3>
+          <div class="player">
+            <video id="day10Video" controls playsinline preload="none" data-src="videos/day10.mp4" data-poster="posters/day10.jpg" aria-label="DAY 10 춘식이 고구마 치킨 영상"></video>
+          </div>
+          <p class="filemeta">고화질 원본 MP4 · 720×1280 · 15초 · 5.9MB</p>
+          <p class="tags">#춘식이 #카카오프렌즈 #치킨 #ai영상 #fyp</p>
+          <div class="memo">
+            <span class="memo-label">상황 메모</span>
+            <p>1인칭 폰카 시점, 밤 치킨집 입구 앞에서 고개를 갸웃거리다 두 팔을 들고 고구마 치킨을 달라고 떼쓰다가 두 손 모아 간절히 쳐다보는 춘식이</p>
+          </div>
+          <div class="actions">
+            <a class="btn btn-key" id="day10Save" href="videos/day10.mp4" download="현실스폰_DAY10_춘식이.mp4">
+              <svg class="glyph" aria-hidden="true" width="18" height="18"><use href="#glyph-download"></use></svg>영상 저장
+            </a>
+            <div class="row2">
+              <button class="btn" type="button" data-copy="title">제목 복사</button>
+              <button class="btn" type="button" data-copy="tags">해시태그 복사</button>
+            </div>
+            <button class="toggle" type="button" aria-pressed="false">
+              <svg class="glyph" aria-hidden="true" width="19" height="19"><use href="#glyph-circle"></use></svg>업로드 완료
+            </button>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- DAY 11 : 고화질 원본 (DAY 11 · 쿠로미) -->
+    <article class="card collapsed" data-day="11" data-char="쿠로미" data-done="0" aria-labelledby="title-day11">
+      <button class="card-head" type="button" aria-expanded="false" aria-controls="body-day11">
+        <span class="head-line">
+          <span class="day">DAY 11<span class="head-char"> · 🖤 쿠로미</span></span>
+          <span class="badge badge-ready">영상 준비됨</span>
+          <span class="badge badge-done" hidden>업로드 완료</span>
+        </span>
+        <span class="head-title">인생네컷 거울 앞에서 10분째 각도만 잡는 쿠로미 실존;;</span>
+        <span class="head-toggle">
+          <span class="lbl lbl-close">접기</span>
+          <span class="lbl lbl-open">펼치기</span>
+          <svg class="glyph chev" aria-hidden="true" width="18" height="18"><use href="#glyph-chevron-down"></use></svg>
+        </span>
+      </button>
+      <div class="card-body" id="body-day11" inert>
+        <div class="card-body-inner">
+          <p class="character">🖤 쿠로미</p>
+          <h3 class="title" id="title-day11">인생네컷 거울 앞에서 10분째 각도만 잡는 쿠로미 실존;;</h3>
+          <div class="player">
+            <video id="day11Video" controls playsinline preload="none" data-src="videos/day11.mp4" data-poster="posters/day11.jpg" aria-label="DAY 11 쿠로미 인생네컷 부스 영상"></video>
+          </div>
+          <p class="filemeta">고화질 원본 MP4 · 720×1280 · 15초 · 5.4MB</p>
+          <p class="tags">#쿠로미 #산리오 #인생네컷 #ai영상 #fyp</p>
+          <div class="memo">
+            <span class="memo-label">상황 메모</span>
+            <p>1인칭 폰카 시점, 인생네컷 포토부스 거울 앞에서 각도를 잡다가 윙크·V 포즈로 마무리하는 쿠로미</p>
+          </div>
+          <div class="actions">
+            <a class="btn btn-key" id="day11Save" href="videos/day11.mp4" download="현실스폰_DAY11_쿠로미.mp4">
+              <svg class="glyph" aria-hidden="true" width="18" height="18"><use href="#glyph-download"></use></svg>영상 저장
+            </a>
+            <div class="row2">
+              <button class="btn" type="button" data-copy="title">제목 복사</button>
+              <button class="btn" type="button" data-copy="tags">해시태그 복사</button>
+            </div>
+            <button class="toggle" type="button" aria-pressed="false">
+              <svg class="glyph" aria-hidden="true" width="19" height="19"><use href="#glyph-circle"></use></svg>업로드 완료
+            </button>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- DAY 12 : 고화질 원본 (DAY 12 · 라바) -->
+    <article class="card collapsed" data-day="12" data-char="라바" data-done="0" aria-labelledby="title-day12">
+      <button class="card-head" type="button" aria-expanded="false" aria-controls="body-day12">
+        <span class="head-line">
+          <span class="day">DAY 12<span class="head-char"> · 🐛 라바</span></span>
+          <span class="badge badge-ready">영상 준비됨</span>
+          <span class="badge badge-done" hidden>업로드 완료</span>
+        </span>
+        <span class="head-title">매운 떡볶이 먹고 눈물 뿜으면서 안 맵다고 허세 부리는 라바ㅋㅋ</span>
+        <span class="head-toggle">
+          <span class="lbl lbl-close">접기</span>
+          <span class="lbl lbl-open">펼치기</span>
+          <svg class="glyph chev" aria-hidden="true" width="18" height="18"><use href="#glyph-chevron-down"></use></svg>
+        </span>
+      </button>
+      <div class="card-body" id="body-day12" inert>
+        <div class="card-body-inner">
+          <p class="character">🐛 라바</p>
+          <h3 class="title" id="title-day12">매운 떡볶이 먹고 눈물 뿜으면서 안 맵다고 허세 부리는 라바ㅋㅋ</h3>
+          <div class="player">
+            <video id="day12Video" controls playsinline preload="none" data-src="videos/day12.mp4" data-poster="posters/day12.jpg" aria-label="DAY 12 라바 떡볶이 트럭 영상"></video>
+          </div>
+          <p class="filemeta">고화질 원본 MP4 · 720×1280 · 15초 · 5.2MB</p>
+          <p class="tags">#라바 #떡볶이 #매운음식 #ai영상 #fyp</p>
+          <div class="memo">
+            <span class="memo-label">상황 메모</span>
+            <p>1인칭 폰카 시점, 밤 길거리 떡볶이 판 앞에서 얼굴이 시뻘개지며 참다가 레드는 불을 뿜고 옐로우는 눈물을 뿜으며 능청스럽게 웃는 허세 표정</p>
+          </div>
+          <div class="actions">
+            <a class="btn btn-key" id="day12Save" href="videos/day12.mp4" download="현실스폰_DAY12_라바.mp4">
+              <svg class="glyph" aria-hidden="true" width="18" height="18"><use href="#glyph-download"></use></svg>영상 저장
+            </a>
+            <div class="row2">
+              <button class="btn" type="button" data-copy="title">제목 복사</button>
+              <button class="btn" type="button" data-copy="tags">해시태그 복사</button>
+            </div>
+            <button class="toggle" type="button" aria-pressed="false">
+              <svg class="glyph" aria-hidden="true" width="19" height="19"><use href="#glyph-circle"></use></svg>업로드 완료
+            </button>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- DAY 13 : 고화질 원본 (DAY 13 · 톰과 제리) -->
+    <article class="card collapsed" data-day="13" data-char="톰과 제리" data-done="0" aria-labelledby="title-day13">
+      <button class="card-head" type="button" aria-expanded="false" aria-controls="body-day13">
+        <span class="head-line">
+          <span class="day">DAY 13<span class="head-char"> · 🐱 톰과 제리</span></span>
+          <span class="badge badge-ready">영상 준비됨</span>
+          <span class="badge badge-done" hidden>업로드 완료</span>
+        </span>
+        <span class="head-title">지하철 빈자리 하나 놓고 치열하게 눈치 싸움하는 톰과 제리ㅋㅋ</span>
+        <span class="head-toggle">
+          <span class="lbl lbl-close">접기</span>
+          <span class="lbl lbl-open">펼치기</span>
+          <svg class="glyph chev" aria-hidden="true" width="18" height="18"><use href="#glyph-chevron-down"></use></svg>
+        </span>
+      </button>
+      <div class="card-body" id="body-day13" inert>
+        <div class="card-body-inner">
+          <p class="character">🐱 톰과 제리</p>
+          <h3 class="title" id="title-day13">지하철 빈자리 하나 놓고 치열하게 눈치 싸움하는 톰과 제리ㅋㅋ</h3>
+          <div class="player">
+            <video id="day13Video" controls playsinline preload="none" data-src="videos/day13.mp4" data-poster="posters/day13.jpg" aria-label="DAY 13 톰과 제리 지하철 빈자리 영상"></video>
+          </div>
+          <p class="filemeta">고화질 원본 MP4 · 720×1280 · 15초 · 6.3MB</p>
+          <p class="tags">#톰과제리 #지하철 #출근길 #ai영상 #fyp</p>
+          <div class="memo">
+            <span class="memo-label">상황 메모</span>
+            <p>1인칭 폰카 시점, 지하철 좌석 위에서 빈자리 하나를 두고 눈치 싸움하다가 제리가 뛰어들고 톰이 막아서며 투닥거리는 톰과 제리</p>
+          </div>
+          <div class="actions">
+            <a class="btn btn-key" id="day13Save" href="videos/day13.mp4" download="현실스폰_DAY13_톰과 제리.mp4">
+              <svg class="glyph" aria-hidden="true" width="18" height="18"><use href="#glyph-download"></use></svg>영상 저장
+            </a>
+            <div class="row2">
+              <button class="btn" type="button" data-copy="title">제목 복사</button>
+              <button class="btn" type="button" data-copy="tags">해시태그 복사</button>
+            </div>
+            <button class="toggle" type="button" aria-pressed="false">
+              <svg class="glyph" aria-hidden="true" width="19" height="19"><use href="#glyph-circle"></use></svg>업로드 완료
+            </button>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- DAY 14 : 고화질 원본 (DAY 14 · 보노보노) -->
+    <article class="card collapsed" data-day="14" data-char="보노보노" data-done="0" aria-labelledby="title-day14">
+      <button class="card-head" type="button" aria-expanded="false" aria-controls="body-day14">
+        <span class="head-line">
+          <span class="day">DAY 14<span class="head-char"> · 🦦 보노보노</span></span>
+          <span class="badge badge-ready">영상 준비됨</span>
+          <span class="badge badge-done" hidden>업로드 완료</span>
+        </span>
+        <span class="head-title">카페 키오스크 앞에서 주문 못 하고 땀 뻘뻘 흘리는 보노보노;;</span>
+        <span class="head-toggle">
+          <span class="lbl lbl-close">접기</span>
+          <span class="lbl lbl-open">펼치기</span>
+          <svg class="glyph chev" aria-hidden="true" width="18" height="18"><use href="#glyph-chevron-down"></use></svg>
+        </span>
+      </button>
+      <div class="card-body" id="body-day14" inert>
+        <div class="card-body-inner">
+          <p class="character">🦦 보노보노</p>
+          <h3 class="title" id="title-day14">카페 키오스크 앞에서 주문 못 하고 땀 뻘뻘 흘리는 보노보노;;</h3>
+          <div class="player">
+            <video id="day14Video" controls playsinline preload="none" data-src="videos/day14.mp4" data-poster="posters/day14.jpg" aria-label="DAY 14 보노보노 카페 키오스크 영상"></video>
+          </div>
+          <p class="filemeta">고화질 원본 MP4 · 720×1280 · 15초 · 5.4MB</p>
+          <p class="tags">#보노보노 #키오스크 #카페 #ai영상 #fyp</p>
+          <div class="memo">
+            <span class="memo-label">상황 메모</span>
+            <p>1인칭 폰카 시점, 카페 키오스크 앞에서 땀을 흘리며 안절부절못하다가 빨간 오류 팝업이 뜨자 양손으로 머리를 감싸는 보노보노</p>
+          </div>
+          <div class="actions">
+            <a class="btn btn-key" id="day14Save" href="videos/day14.mp4" download="현실스폰_DAY14_보노보노.mp4">
+              <svg class="glyph" aria-hidden="true" width="18" height="18"><use href="#glyph-download"></use></svg>영상 저장
+            </a>
+            <div class="row2">
+              <button class="btn" type="button" data-copy="title">제목 복사</button>
+              <button class="btn" type="button" data-copy="tags">해시태그 복사</button>
+            </div>
+            <button class="toggle" type="button" aria-pressed="false">
+              <svg class="glyph" aria-hidden="true" width="19" height="19"><use href="#glyph-circle"></use></svg>업로드 완료
+            </button>
+          </div>
+        </div>
+      </div>
+    </article>
+
+  </section>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  'use strict';
+
+  var KEY_PREFIX = 'real_spawn_vault_done_day_';
+  var doc = document;
+  var toastEl = doc.getElementById('toast');
+  var toastTimer = null;
+
+  function toast(msg){
+    if(!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    if(toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 1800);
+  }
+
+  /* ---- copy : textarea + execCommand runs synchronously inside the tap (iPhone refuses
+     navigator.clipboard and only counts execCommand('copy') inside a user gesture);
+     navigator.clipboard?.writeText is still tried first when present ---- */
+  function legacyCopy(text){
+    var ta = doc.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('aria-hidden', 'true');
+    ta.style.position = 'fixed';
+    ta.style.top = '0';
+    ta.style.left = '0';
+    ta.style.width = '1px';
+    ta.style.height = '1px';
+    ta.style.padding = '0';
+    ta.style.border = '0';
+    ta.style.outline = 'none';
+    ta.style.opacity = '0';
+    ta.style.fontSize = '16px';
+    ta.style.background = 'transparent';
+    doc.body.appendChild(ta);
+    var ok = false;
+    try{
+      var ua = (window.navigator && window.navigator.userAgent) || '';
+      var iOS = /ipad|iphone|ipod/i.test(ua);
+      if(iOS){
+        ta.contentEditable = 'true';
+        ta.readOnly = false;
+        var range = doc.createRange();
+        range.selectNodeContents(ta);
+        var sel = window.getSelection();
+        if(sel){ sel.removeAllRanges(); sel.addRange(range); }
+        try{ ta.setSelectionRange(0, 999999); }catch(e){}
+        ok = doc.execCommand('copy');
+        ta.contentEditable = 'false';
+        ta.readOnly = true;
+      }else{
+        ta.setAttribute('readonly', '');
+        if(ta.focus) ta.focus();
+        ta.select();
+        if(ta.setSelectionRange) ta.setSelectionRange(0, ta.value.length);
+        ok = doc.execCommand('copy');
+      }
+    }catch(e){
+      ok = false;
+    }
+    try{ doc.body.removeChild(ta); }catch(e){}
+    return !!ok;
+  }
+
+  function copyText(text, okMsg){
+    var finish = function(ok){
+      toast(ok ? okMsg : '복사에 실패했어요. 길게 눌러 직접 복사해 주세요');
+    };
+    var nav = window.navigator;
+    var hasApi = !!(nav && nav.clipboard && typeof nav.clipboard.writeText === 'function');
+    var legacyOk = legacyCopy(text);
+    if(hasApi){
+      try{
+        nav.clipboard.writeText(text).then(
+          function(){ finish(true); },
+          function(){ finish(legacyOk); }
+        );
+      }catch(e){
+        finish(legacyOk);
+      }
+    }else{
+      finish(legacyOk);
+    }
+  }
+
+  /* ---- localStorage : one key per item, only write on user tap ---- */
+  function lsGet(k){ try{ return window.localStorage.getItem(k); }catch(e){ return null; } }
+  function lsSet(k, v){ try{ window.localStorage.setItem(k, v); return true; }catch(e){ return false; } }
+  function lsDel(k){ try{ window.localStorage.removeItem(k); return true; }catch(e){ return false; } }
+  function isDoneVal(v){ return v !== null && v !== undefined && v !== '' && v !== '0' && v !== 'false' && v !== 'off'; }
+  function getDone(day){ var v = lsGet(KEY_PREFIX + day); return isDoneVal(v) ? v : null; }
+  function pad2(n){ return (n < 10 ? '0' : '') + n; }
+  function dateStr(d){ return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+
+  function calcStreak(values){
+    var set = {};
+    values.forEach(function(v){ if(/^\d{4}-\d{2}-\d{2}$/.test(v)) set[v] = true; });
+    var cur = new Date();
+    cur.setHours(0, 0, 0, 0);
+    if(!set[dateStr(cur)]){
+      cur.setDate(cur.getDate() - 1);
+      if(!set[dateStr(cur)]) return 0;
+    }
+    var n = 0;
+    while(set[dateStr(cur)]){
+      n++;
+      cur.setDate(cur.getDate() - 1);
+    }
+    return n;
+  }
+
+  var cards = Array.prototype.slice.call(doc.querySelectorAll('.card'));
+  var filterBtns = Array.prototype.slice.call(doc.querySelectorAll('.filter'));
+  var emptyEl = doc.getElementById('emptyState');
+  var currentFilter = 'all';
+
+  var EMPTY_TODO = '다 올렸어요! 완료 탭에서 업로드한 영상을 다시 볼 수 있어요.';
+  var EMPTY_DONE = '아직 업로드 완료한 영상이 없어요. 영상을 올린 뒤 「업로드 완료」를 눌러 보세요.';
+
+  /* ---- lazy video : nothing (no video, no poster) is fetched until the card is opened ---- */
+  function ensureVideo(card){
+    var v = card.querySelector('video');
+    if(!v) return;
+    if(v.getAttribute('data-loaded') === '1') return;
+    var src = v.getAttribute('data-src');
+    var poster = v.getAttribute('data-poster');
+    if(poster) v.setAttribute('poster', poster);
+    if(src){
+      v.setAttribute('data-loaded', '1');
+      v.setAttribute('preload', 'metadata');
+      v.setAttribute('src', src);
+      try{ v.load(); }catch(e){}
+    }
+  }
+
+  /* ---- folded cards : every card (DAY 1~14) starts folded as one compact row.
+     Tapping a header unfolds / folds the body; unfolding is when <video> starts loading. ---- */
+  function setCollapsed(card, collapsed){
+    var head = card.querySelector('.card-head');
+    var body = card.querySelector('.card-body');
+    if(!head || !body) return;
+    if(collapsed){
+      var vids = card.querySelectorAll('video');
+      for(var i = 0; i < vids.length; i++){
+        try{ vids[i].pause(); }catch(e){}
+      }
+    }else{
+      ensureVideo(card);
+    }
+    card.classList.toggle('collapsed', !!collapsed);
+    card.classList.toggle('is-open', !collapsed);
+    head.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+    if(collapsed) body.setAttribute('inert', '');
+    else body.removeAttribute('inert');
+  }
+
+  function collapseAll(){
+    cards.forEach(function(card){
+      if(!card.classList.contains('collapsed')) setCollapsed(card, true);
+    });
+  }
+
+  var heroTitle = doc.getElementById('heroTitle');
+  var heroSub = doc.getElementById('heroSub');
+  var heroBadge = doc.getElementById('heroBadge');
+  var heroDate = doc.getElementById('heroDate');
+  var statDone = doc.getElementById('statDone');
+  var statWait = doc.getElementById('statWait');
+  var statStreak = doc.getElementById('statStreak');
+
+  function applyFilter(){
+    var visible = 0;
+    cards.forEach(function(card){
+      var done = card.getAttribute('data-done') === '1';
+      var show = currentFilter === 'all' ||
+                 (currentFilter === 'todo' && !done) ||
+                 (currentFilter === 'done' && done);
+      card.hidden = !show;
+      if(show) visible++;
+    });
+    if(emptyEl){
+      emptyEl.hidden = visible > 0;
+      if(visible === 0) emptyEl.textContent = currentFilter === 'done' ? EMPTY_DONE : EMPTY_TODO;
+    }
+    filterBtns.forEach(function(b){
+      b.setAttribute('aria-selected', b.getAttribute('data-filter') === currentFilter ? 'true' : 'false');
+    });
+  }
+
+  function refresh(){
+    var total = cards.length;
+    var doneCount = 0;
+    var doneValues = [];
+    var next = null;
+
+    cards.forEach(function(card){
+      var day = card.getAttribute('data-day');
+      var v = getDone(day);
+      var done = !!v;
+      if(done){ doneCount++; doneValues.push(v); }
+      if(!done && !next) next = card;
+
+      /* marking uploaded folds the card; first load keeps every card folded as rendered */
+      var wasDone = card.getAttribute('data-done');
+      var nowDone = done ? '1' : '0';
+      card.setAttribute('data-done', nowDone);
+      if(wasDone !== null && wasDone !== nowDone) setCollapsed(card, done);
+
+      card.classList.toggle('done', done);
+      var doneBadge = card.querySelector('.badge-done');
+      if(doneBadge) doneBadge.hidden = !done;
+      var readyBadge = card.querySelector('.badge-ready');
+      if(readyBadge) readyBadge.hidden = done;
+      var btn = card.querySelector('.toggle');
+      if(btn){
+        btn.setAttribute('aria-pressed', done ? 'true' : 'false');
+        var use = btn.querySelector('use');
+        if(use) use.setAttribute('href', done ? '#glyph-check-circle' : '#glyph-circle');
+      }
+    });
+
+    if(statDone) statDone.textContent = doneCount + ' / ' + total;
+    if(statWait) statWait.textContent = (total - doneCount) + '편';
+    if(statStreak) statStreak.textContent = calcStreak(doneValues) + '일';
+
+    if(next){
+      var t = next.querySelector('.title');
+      heroTitle.textContent = 'DAY ' + next.getAttribute('data-day') + ' · ' + next.getAttribute('data-char');
+      heroSub.textContent = t ? t.textContent.trim() : '';
+      heroBadge.textContent = '고화질 원본';
+    }else{
+      heroTitle.textContent = '오늘 몫 다 했어요';
+      heroSub.textContent = 'DAY 1~' + total + ' 영상 ' + total + '편을 모두 업로드했어요.';
+      heroBadge.textContent = '모두 완료';
+    }
+
+    applyFilter();
+  }
+
+  /* ---- events ---- */
+  doc.addEventListener('click', function(ev){
+    var target = ev.target;
+    if(!target || !target.closest) return;
+
+    /* card header tap : fold / unfold the card (and lazy-load its video) */
+    var headBtn = target.closest('.card-head');
+    if(headBtn){
+      var hCard = headBtn.closest('.card');
+      if(!hCard) return;
+      setCollapsed(hCard, !hCard.classList.contains('collapsed'));
+      return;
+    }
+
+    /* filter tabs */
+    var filterBtn = target.closest('.filter');
+    if(filterBtn){
+      var f = filterBtn.getAttribute('data-filter');
+      if(!f || f === currentFilter) return;
+      currentFilter = f;
+      collapseAll();
+      applyFilter();
+      return;
+    }
+
+    /* copy buttons */
+    var copyBtn = target.closest('[data-copy]');
+    if(copyBtn){
+      var kind = copyBtn.getAttribute('data-copy');
+      if(kind === 'profile'){
+        var bio = doc.getElementById('bioText');
+        if(bio) copyText(bio.textContent.replace(/^\s+|\s+$/g, ''), '프로필 문구를 복사했어요');
+        return;
+      }
+      var card = copyBtn.closest('.card');
+      if(!card) return;
+      if(kind === 'title'){
+        var t = card.querySelector('.title');
+        if(t) copyText(t.textContent.replace(/\s+/g, ' ').replace(/^\s+|\s+$/g, ''), '제목을 복사했어요');
+      }else if(kind === 'tags'){
+        var g = card.querySelector('.tags');
+        if(g) copyText(g.textContent.replace(/\s+/g, ' ').replace(/^\s+|\s+$/g, ''), '해시태그 5개를 복사했어요');
+      }
+      return;
+    }
+
+    /* upload-done toggle */
+    var toggle = target.closest('.toggle');
+    if(toggle){
+      var tCard = toggle.closest('.card');
+      if(!tCard) return;
+      var day = tCard.getAttribute('data-day');
+      var key = KEY_PREFIX + day;
+      var cur = getDone(day);
+      var ok = cur ? lsDel(key) : lsSet(key, dateStr(new Date()));
+      if(!ok){ toast('저장에 실패했어요'); return; }
+      refresh();
+      toast(cur ? 'DAY ' + day + ' 업로드 완료를 취소했어요' : 'DAY ' + day + ' 업로드 완료로 표시했어요');
+      return;
+    }
+
+    /* channel info expand */
+    var chToggle = target.closest('#channelToggle');
+    if(chToggle){
+      var body = doc.getElementById('channelBody');
+      if(!body) return;
+      var open = chToggle.getAttribute('aria-expanded') === 'true';
+      chToggle.setAttribute('aria-expanded', open ? 'false' : 'true');
+      body.hidden = open;
+      var use = chToggle.querySelector('use');
+      if(use) use.setAttribute('href', open ? '#glyph-chevron-down' : '#glyph-chevron-up');
+    }
+  });
+
+  window.addEventListener('storage', function(){ refresh(); });
+
+  /* ---- double-tap zoom guard (iPhone Safari ignores user-scalable=no) ----
+     Only a second tap in nearly the same spot within 350ms counts as a double-tap zoom;
+     taps on a different button are left alone so quick consecutive actions still work. */
+  var lastTouchEnd = 0, lastTouchX = 0, lastTouchY = 0;
+  doc.addEventListener('touchend', function(ev){
+    var now = Date.now();
+    var tp = (ev.changedTouches && ev.changedTouches[0]) || null;
+    var x = tp ? tp.clientX : 0, y = tp ? tp.clientY : 0;
+    var sameSpot = Math.abs(x - lastTouchX) <= 30 && Math.abs(y - lastTouchY) <= 30;
+    if(now - lastTouchEnd <= 350 && sameSpot){
+      if(ev.cancelable) ev.preventDefault();
+    }
+    lastTouchEnd = now; lastTouchX = x; lastTouchY = y;
+  }, {passive: false});
+  doc.addEventListener('dblclick', function(ev){
+    if(ev.cancelable) ev.preventDefault();
+  }, {passive: false});
+  doc.addEventListener('gesturestart', function(ev){
+    if(ev.cancelable) ev.preventDefault();
+  }, {passive: false});
+
+  /* ---- init (read-only : never overwrites saved values) ---- */
+  try{
+    var now = new Date();
+    var wd = ['일', '월', '화', '수', '목', '금', '토'];
+    if(heroDate) heroDate.textContent = (now.getMonth() + 1) + '월 ' + now.getDate() + '일 (' + wd[now.getDay()] + ')';
+  }catch(e){}
+  refresh();
+  /* enable the fold animation only after the first settled paint (no animation on load) */
+  window.requestAnimationFrame(function(){
+    window.requestAnimationFrame(function(){
+      doc.documentElement.classList.add('page-anim');
+    });
+  });
+})();
+</script>
+</body>
+</html>
